@@ -999,7 +999,9 @@ def eval(env_name, args=None, vecenv=None, policy=None):
         backend = 'Serial'
 
     args['vec'] = dict(backend=backend, num_envs=1)
+    args['env']['num_envs'] = 1  
     vecenv = vecenv or load_env(env_name, args)
+    # print(vecenv.action_space.shape)
 
     policy = policy or load_policy(args, vecenv, env_name)
     ob, info = vecenv.reset()
