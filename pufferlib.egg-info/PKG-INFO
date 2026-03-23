@@ -1,0 +1,242 @@
+Metadata-Version: 2.4
+Name: pufferlib
+Version: 3.0.0
+Summary: Fast and sane reinforcement learning
+Author-email: Joseph Suarez <jsuarez@puffer.ai>
+License: MIT
+Project-URL: Homepage, https://puffer.ai
+Classifier: Intended Audience :: Science/Research
+Classifier: Intended Audience :: Developers
+Classifier: Programming Language :: Python :: 3.9
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Programming Language :: Python :: 3.12
+Classifier: Programming Language :: Python :: 3.13
+Classifier: Programming Language :: Python :: 3.14
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: setuptools
+Requires-Dist: numpy<2.0
+Requires-Dist: shimmy[gym-v21]
+Requires-Dist: gym==0.23
+Requires-Dist: gymnasium>=0.29.1
+Requires-Dist: pettingzoo>=1.24.1
+Requires-Dist: torch
+Requires-Dist: psutil
+Requires-Dist: nvidia-ml-py
+Requires-Dist: rich
+Requires-Dist: rich_argparse
+Requires-Dist: imageio
+Requires-Dist: gpytorch
+Requires-Dist: scikit-learn
+Requires-Dist: heavyball>=2.2.0
+Requires-Dist: neptune
+Requires-Dist: wandb
+Provides-Extra: avalon
+Requires-Dist: gymnasium==0.29.1; extra == "avalon"
+Requires-Dist: avalon-rl==1.0.0; extra == "avalon"
+Provides-Extra: atari
+Requires-Dist: gymnasium[accept-rom-license]==0.29.1; extra == "atari"
+Requires-Dist: opencv-python==3.4.17.63; extra == "atari"
+Requires-Dist: ale_py==0.9.0; extra == "atari"
+Provides-Extra: box2d
+Requires-Dist: gymnasium[box2d]==0.29.1; extra == "box2d"
+Requires-Dist: swig==4.1.1; extra == "box2d"
+Provides-Extra: bsuite
+Requires-Dist: gym==0.23; extra == "bsuite"
+Requires-Dist: gymnasium==0.29.1; extra == "bsuite"
+Requires-Dist: bsuite==0.3.5; extra == "bsuite"
+Provides-Extra: butterfly
+Requires-Dist: gym==0.23; extra == "butterfly"
+Requires-Dist: gymnasium==0.29.1; extra == "butterfly"
+Requires-Dist: pettingzoo[butterfly]==1.24.1; extra == "butterfly"
+Provides-Extra: classic-control
+Requires-Dist: gym==0.23; extra == "classic-control"
+Requires-Dist: gymnasium==0.29.1; extra == "classic-control"
+Provides-Extra: crafter
+Requires-Dist: gym==0.23; extra == "crafter"
+Requires-Dist: gymnasium==0.29.1; extra == "crafter"
+Requires-Dist: crafter==1.8.3; extra == "crafter"
+Provides-Extra: craftax
+Requires-Dist: gymnasium==0.29.1; extra == "craftax"
+Requires-Dist: craftax; extra == "craftax"
+Provides-Extra: dm-control
+Requires-Dist: gym==0.23; extra == "dm-control"
+Requires-Dist: gymnasium==0.29.1; extra == "dm-control"
+Requires-Dist: dm_control==1.0.11; extra == "dm-control"
+Provides-Extra: dm-lab
+Requires-Dist: gym==0.23; extra == "dm-lab"
+Requires-Dist: gymnasium==0.29.1; extra == "dm-lab"
+Requires-Dist: gym_deepmindlab==0.1.2; extra == "dm-lab"
+Requires-Dist: dm_env==1.6; extra == "dm-lab"
+Provides-Extra: griddly
+Requires-Dist: gym==0.23; extra == "griddly"
+Requires-Dist: gymnasium==0.29.1; extra == "griddly"
+Requires-Dist: griddly==1.6.7; extra == "griddly"
+Requires-Dist: imageio; extra == "griddly"
+Provides-Extra: kinetix
+Requires-Dist: gym==0.23; extra == "kinetix"
+Requires-Dist: gymnasium==0.29.1; extra == "kinetix"
+Requires-Dist: kinetix-env; extra == "kinetix"
+Provides-Extra: magent
+Requires-Dist: gym==0.23; extra == "magent"
+Requires-Dist: gymnasium==0.29.1; extra == "magent"
+Requires-Dist: pettingzoo==1.19.0; extra == "magent"
+Requires-Dist: magent==0.2.4; extra == "magent"
+Provides-Extra: metta
+Requires-Dist: gym==0.23; extra == "metta"
+Requires-Dist: gymnasium==0.29.1; extra == "metta"
+Requires-Dist: omegaconf; extra == "metta"
+Requires-Dist: hydra-core; extra == "metta"
+Requires-Dist: duckdb; extra == "metta"
+Requires-Dist: raylib>=5.5.0; extra == "metta"
+Requires-Dist: mettagrid @ git+https://github.com/metta-ai/mettagrid.git ; extra == "metta"
+Requires-Dist: cogames @ git+https://github.com/metta-ai/cogames.git ; extra == "metta"
+Provides-Extra: cogames
+Requires-Dist: gym; extra == "cogames"
+Requires-Dist: gymnasium; extra == "cogames"
+Requires-Dist: omegaconf; extra == "cogames"
+Requires-Dist: hydra-core; extra == "cogames"
+Requires-Dist: duckdb; extra == "cogames"
+Requires-Dist: raylib>=5.5.0; extra == "cogames"
+Requires-Dist: mettagrid @ git+https://github.com/metta-ai/mettagrid.git ; extra == "cogames"
+Requires-Dist: cogames @ git+https://github.com/metta-ai/cogames.git ; extra == "cogames"
+Provides-Extra: microrts
+Requires-Dist: gym==0.23; extra == "microrts"
+Requires-Dist: gymnasium==0.29.1; extra == "microrts"
+Requires-Dist: ffmpeg==1.4; extra == "microrts"
+Requires-Dist: gym_microrts==0.3.2; extra == "microrts"
+Provides-Extra: minerl
+Requires-Dist: gym==0.17.0; extra == "minerl"
+Requires-Dist: gymnasium==0.29.1; extra == "minerl"
+Provides-Extra: minigrid
+Requires-Dist: gym==0.23; extra == "minigrid"
+Requires-Dist: gymnasium==0.29.1; extra == "minigrid"
+Requires-Dist: minigrid==2.3.1; extra == "minigrid"
+Provides-Extra: minihack
+Requires-Dist: gym==0.23; extra == "minihack"
+Requires-Dist: gymnasium==0.29.1; extra == "minihack"
+Requires-Dist: minihack==0.1.5; extra == "minihack"
+Provides-Extra: mujoco
+Requires-Dist: gymnasium[mujoco]==1.0.0; extra == "mujoco"
+Requires-Dist: moviepy; extra == "mujoco"
+Provides-Extra: nethack
+Requires-Dist: gym==0.23; extra == "nethack"
+Requires-Dist: gymnasium==0.29.1; extra == "nethack"
+Requires-Dist: nle==0.9.1; extra == "nethack"
+Provides-Extra: nmmo
+Requires-Dist: gym==0.23; extra == "nmmo"
+Requires-Dist: gymnasium==0.29.1; extra == "nmmo"
+Requires-Dist: pettingzoo==1.24.1; extra == "nmmo"
+Requires-Dist: nmmo>=2.1; extra == "nmmo"
+Provides-Extra: open-spiel
+Requires-Dist: gym==0.23; extra == "open-spiel"
+Requires-Dist: gymnasium==0.29.1; extra == "open-spiel"
+Requires-Dist: pettingzoo==1.19.0; extra == "open-spiel"
+Requires-Dist: open_spiel==1.3; extra == "open-spiel"
+Provides-Extra: pokemon-red
+Requires-Dist: gym==0.23; extra == "pokemon-red"
+Requires-Dist: gymnasium==0.29.1; extra == "pokemon-red"
+Requires-Dist: pokegym>=0.2.0; extra == "pokemon-red"
+Requires-Dist: einops==0.6.1; extra == "pokemon-red"
+Requires-Dist: matplotlib; extra == "pokemon-red"
+Requires-Dist: scikit-image; extra == "pokemon-red"
+Requires-Dist: pyboy<2.0.0; extra == "pokemon-red"
+Requires-Dist: hnswlib==0.7.0; extra == "pokemon-red"
+Requires-Dist: mediapy; extra == "pokemon-red"
+Requires-Dist: pandas==2.0.2; extra == "pokemon-red"
+Requires-Dist: pettingzoo; extra == "pokemon-red"
+Requires-Dist: websockets; extra == "pokemon-red"
+Provides-Extra: procgen
+Requires-Dist: gym==0.23; extra == "procgen"
+Requires-Dist: gymnasium==0.29.1; extra == "procgen"
+Requires-Dist: stable_baselines3==2.1.0; extra == "procgen"
+Requires-Dist: procgen-mirror==0.10.7; extra == "procgen"
+Provides-Extra: slimevolley
+Requires-Dist: gym==0.23; extra == "slimevolley"
+Requires-Dist: gymnasium==0.29.1; extra == "slimevolley"
+Requires-Dist: slimevolley==0.1.0; extra == "slimevolley"
+Provides-Extra: vizdoom
+Requires-Dist: gym==0.23; extra == "vizdoom"
+Requires-Dist: gymnasium==0.29.1; extra == "vizdoom"
+Requires-Dist: vizdoom==1.2.3; extra == "vizdoom"
+Requires-Dist: stable_baselines3==2.1.0; extra == "vizdoom"
+Provides-Extra: ray
+Requires-Dist: ray==2.23.0; extra == "ray"
+Provides-Extra: tribal-village
+Requires-Dist: gym==0.23; extra == "tribal-village"
+Requires-Dist: gymnasium==0.29.1; extra == "tribal-village"
+Requires-Dist: numpy<2.0; extra == "tribal-village"
+Requires-Dist: tribal-village @ git+https://github.com/Metta-AI/tribal-village.git@main ; extra == "tribal-village"
+Provides-Extra: cleanrl
+Requires-Dist: stable_baselines3==2.1.0; extra == "cleanrl"
+Requires-Dist: tensorboard==2.11.2; extra == "cleanrl"
+Requires-Dist: tyro==0.8.6; extra == "cleanrl"
+Dynamic: license-file
+Dynamic: requires-dist
+
+![puffer_ctf](puffer_ctf.png)
+USE LIBGL_ALWAYS_SOFTWARE=1 when eval
+# Pufferquaticus — APM_5DA01_TP
+
+This is a fork of [PufferLib](https://github.com/PufferAI/PufferLib) for the class **APM_5DA01_TP** on multiagent systems.
+
+This repository includes ``puffer_ctf``, a custom C version of a Capture-the-Flag environment for autonomous marine vehicles inspired by [pyquaticus](https://github.com/mit-ll-trusted-autonomy/pyquaticus). Two teams (blue and red) compete to grab the opposing team's flag and return it to their base, while tagging opponents who venture into their territory.
+
+## Setup
+
+```bash
+uv venv
+uv pip install -e .
+source .venv/bin/activate
+python setup.py build_ext --inplace --force
+```
+
+Test and play the environment manually with keyboard controls (press space to toggle human override):
+
+```bash
+puffer eval puffer_ctf --train.device cpu
+```
+
+## Training and evaluation
+
+```bash
+puffer train puffer_ctf --train.device cpu --wandb
+```
+
+The reference throughput in a laptop is around ~80K SPS (steps per second).
+
+Evaluation:
+
+```bash
+puffer eval puffer_ctf --train.device cpu --load-model-path latest
+puffer eval puffer_ctf --train.device cpu --wandb --load-id <wandb_run_id>
+```
+
+---
+
+## Project
+
+The project is open-ended: extend the environment and/or the learning algorithm and evaluate the impact. It can be based on **this repo** or on [pyquaticus](https://codeberg.org/pauhmolins/pyquaticus), a fork of the original [pyquaticus](https://github.com/mit-ll-trusted-autonomy/pyquaticus).
+
+### Ideas
+
+- **Use a different algorithm**: try MAPPO, IPPO, or other MARL algorithms.
+- **Modify the observation space**: add or remove features and study the effect on learned behavior.
+- **Modify the reward function**: shape rewards to encourage different emergent behaviors.
+- **Add role specialization**: assign each agent a fixed role (attacker / defender) and train specialized policies.
+
+### Working in this repo
+
+- **Algorithm:** you can tweak PufferLib's core training algorithm in [pufferlib/pufferl.py](pufferlib/pufferl.py) (see the TODOs).
+- **Observation space / environment changes:** modify [pufferlib/ocean/ctf/ctf.h](pufferlib/ocean/ctf/ctf.h) (in C!), for instance `compute_obs()` to change the local observation computation.
+- **Rewards:** edit `compute_rewards` in [pufferlib/ocean/ctf/ctf.h](pufferlib/ocean/ctf/ctf.h).
+- **Role specialization:** augment the observation space with a one-hot encoding of the role in [pufferlib/ocean/ctf/ctf.h](pufferlib/ocean/ctf/ctf.h).
+
+### Tips
+- If you encounter some errors in your laptop or want to run larger experiments, check [this](https://computing.telecom-paris.fr/docs/access/) for remote access to the school's computing cluster.
+- If your machine has a GPU, you can speed up training by using it (e.g., `--train.device cuda` instead of `--train.device cpu`).
+- Start with small changes and test them out in a quick training run (e.g., `puffer train puffer_ctf --train.device cpu --train.total-timesteps 25_000_000`) to verify they work as expected.
+- Use WandB to track experiments and compare results across different configurations.
+- You can debug functions in Python (e.g., reward or observation computation) by adding `breakpoint()` where needed (e.g., `step()` in [pufferlib/ocean/ctf/ctf.py](pufferlib/ocean/ctf/ctf.py)). This will drop you into an interactive [pdb](https://docs.python.org/3/library/pdb.html) session. Note that this can be tricky when running with multiple workers, so you may want to test with a single environment (see comment in [config/ocean/ctf.ini](config/ocean/ctf.ini)).
