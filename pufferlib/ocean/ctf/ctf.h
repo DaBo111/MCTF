@@ -314,7 +314,7 @@ static inline int at_any_home(CTF *env, int team, float px, float py) {
     for (int b = 0; b < 2; b++) {
         float dx = px - env->home_bases[team][b][0];
         float dy = py - env->home_bases[team][b][1];
-        if (sqrtf(dx*dx + dy*dy) < env->home_radius)
+        if (sqrtf(dx*dx + dy*dy) <= env->home_radius + 0.05f)
             return 1;
     }
     return 0;
@@ -332,8 +332,8 @@ static inline void home_base_edge(CTF *env, int team, int base_idx,
     float dx = env->field_w * 0.5f - cx;
     float dy = env->field_h * 0.5f - cy;
     float len = sqrtf(dx*dx + dy*dy);
-    *out_x = cx + (dx / len) * env->home_radius;
-    *out_y = cy + (dy / len) * env->home_radius;
+    *out_x = cx + (dx / len) * env->home_radius * 0.9f;
+    *out_y = cy + (dy / len) * env->home_radius * 0.9f;
 }
 
 /* Find the closest home base for `team` and return its edge point. */
@@ -511,13 +511,16 @@ static void compute_global_state(CTF *env) {
         gs[idx++] = a->tagging_cooldown / env->tagging_cooldown;
         gs[idx++] = a->is_tagged    ? 1.0f : -1.0f;
     }
-    /* 3 floats per team: flag pos (normalized) + flag_taken */
+    /* 3 floats per team: flag pos (normalized) + flag_taken.
+     * Always written in absolute team-index order (BLUE first, RED second)
+     * so the encoding is consistent with the agent position data above,
+     * which the critic uses to infer team identity via the team_swap.    */
     for (int t = 0; t < 2; t++) {
         gs[idx++] = env->flag_pos[t][0] / env->field_w;
         gs[idx++] = env->flag_pos[t][1] / env->field_h;
         gs[idx++] = env->flag_taken[t]  ? 1.0f : -1.0f;
     }
-    /* Scores */
+    /* Scores in same absolute team-index order */
     gs[idx++] = (float)env->score[TEAM_BLUE] / (float)env->max_score;
     gs[idx++] = (float)env->score[TEAM_RED]  / (float)env->max_score;
     /* idx == GLOBAL_STATE_SIZE (56) here */
