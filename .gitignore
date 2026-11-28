@@ -1,3 +1,17 @@
 
 # Ignore Weights & Biases logs and files
 wandb/
+
+# Build outputs and vendored binaries (setup.py downloads raylib and box2d)
+build/
+*.egg-info/
+*.so
+*.o
+raylib-*/
+box2d-*/
+*.zip
+*.tar.gz
+
+# Training runs and checkpoints
+artifacts/
+experiments/
