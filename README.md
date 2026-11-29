@@ -7,7 +7,7 @@ Multi-agent reinforcement learning for a **3v3 marine Capture-the-Flag** game. T
 This is a course project for **APM_5DA01_TP** (multi-agent systems, Institut Polytechnique de Paris). It starts from the course's [`05-pufferquaticus`](https://codeberg.org/bakirtzis/APM_5DA01_TP/src/branch/main/05-pufferquaticus) starter: [PufferLib](https://github.com/PufferAI/PufferLib) with `puffer_ctf`, a simplified 2v2 reimplementation of [PyQuaticus](https://github.com/mit-ll-trusted-autonomy/pyquaticus) in C. I extended the game to full 3v3 rules, trained it with MAPPO and shaped the rewards. Because the environment is written in C, it is fast: the course reports about 80k steps per second on a laptop for the 2v2 starter.
 
 ## Demo
-
+https://github.com/user-attachments/assets/3818f1b9-4eea-46c2-ada6-cc2a35f02162
 [`DEMO.mp4`](DEMO.mp4) (23 MB) is a recorded evaluation run. GitHub doesn't play videos stored in a repo inline, so download it or open it from the file view.
 
 To watch a policy yourself, see [Training and evaluation](#training-and-evaluation).
